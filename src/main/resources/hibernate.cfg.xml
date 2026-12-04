@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Database connection -->
+        <property name="hibernate.connection.driver_class">
+            org.postgresql.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:postgresql://localhost:5432/college_management
+        </property>
+
+        <property name="hibernate.connection.username">
+            postgres
+        </property>
+
+        <property name="hibernate.connection.password">
+            santhuDB123
+        </property>
+
+        <!-- Hibernate settings -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.PostgreSQLDialect
+        </property>
+
+<!--        <property name="hibernate.show_sql">true</property>-->
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Automatically update database tables -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Entity mappings -->
+        <mapping class="com.college.entity.Student"/>
+        <mapping class="com.college.entity.StudentProfile"/>
+        <mapping class="com.college.entity.Department"/>
+        <mapping class="com.college.entity.Course"/>
+        <mapping class="com.college.entity.Teacher"/>
+
+    </session-factory>
+</hibernate-configuration>
